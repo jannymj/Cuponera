@@ -1,0 +1,85 @@
+/* mismo fondo y toolbar de la cuponera */
+.cuponera-bg { --background: linear-gradient(180deg, #ffe6f1 0%, #fff 40%); }
+.pink-toolbar {
+  --background: linear-gradient(90deg, #ff6fb5, #ff8dcf);
+  --color: #fff; --border-width: 0;
+  box-shadow: 0 8px 24px rgba(255, 111, 181, .35);
+}
+
+/* === TARJETA DETALLE: misma “ticket” que en lista, pero centrada y más ancha === */
+.ticket-d {
+  margin: 18px auto;
+  width: min(760px, 92vw);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  display: grid; grid-template-columns: 10px 1fr;   /* tira + cuerpo */
+  position: relative; overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ticket-d:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+
+/* tira de categoría — reusa los colores de la lista */
+.left-strip { width: 10px; }
+.strip-comida  { background: #ff9b6a; }
+.strip-snacks  { background: #ffcd6a; }
+.strip-bebidas { background: #6ad1ff; }
+.strip-postres { background: #ff8ad6; }
+.strip-cine    { background: #7d8bff; }
+.strip-tiendas { background: #52d1a5; }
+.strip-makeup  { background: #ff6fb5; }
+.strip-super   { background: #69db7c; }
+.strip-otros   { background: #bdbdbd; }
+
+/* cuerpo del ticket — MISMAS clases que en la lista */
+.ticket-body { padding: 16px 16px 14px; position: relative; }
+
+.top { display:flex; align-items:center; gap:8px; }
+.title { margin:0; font-weight:900; color:#222; font-size: 22px; }
+.brand { margin-top:2px; font-size:13px; color:#ff3b88; font-weight:700; }
+.desc { margin:8px 0 12px; color:#444; font-size:13px; }
+
+/* línea perforada igualita */
+.perforation {
+  position: relative; height: 14px; margin: 2px 0 10px;
+  .dots {
+    position:absolute; inset: 6px 0 0; height:2px;
+    background-image: linear-gradient(90deg, rgba(0,0,0,.15) 50%, rgba(0,0,0,0) 0);
+    background-size: 8px 2px; background-repeat: repeat-x;
+  }
+  .scissor { position:absolute; right: 6px; top: -2px; font-size:16px; color:#888; }
+}
+
+/* meta igual que la lista */
+.meta { display:grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items:center; font-size:12px; color:#666; }
+.code strong { letter-spacing: .5px; }
+.date ion-icon { vertical-align: middle; margin-right: 4px; }
+.cat { padding: 3px 8px; border-radius: 10px; background:#f3f3f3; font-weight:700; }
+
+/* badges iguales */
+.badge-discount { --background: #ffe0f0; --color:#ff2d7f; border-radius:10px; padding:2px 8px; font-weight:800; box-shadow: 0 2px 6px rgba(255,45,127,.15); }
+
+/* cinta USADO — misma que te pasé para la lista */
+.ribbon-used {
+  position: absolute; top: 12px; right: -36px; transform: rotate(35deg);
+  background: #b9bcc4; color: #ffffff; font-weight: 900;
+  letter-spacing: .6px; font-size: 12px; padding: 6px 56px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.15); text-align: center; border-radius: 6px;
+  pointer-events: none; z-index: 2;
+}
+
+/* botón canjear con el mismo gradiente */
+.ticket-actions {
+  margin-top: 12px;
+  ion-button.redeem {
+    --background: linear-gradient(135deg, #ff6fb5, #ff2d7f);
+    --background-activated: linear-gradient(135deg, #ff5aa8, #ff176a);
+    --color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(255,45,127,.30);
+  }
+  ion-button.redeem[disabled] { filter: grayscale(.4) opacity(.85); box-shadow: none; }
+}
+
+/* estado usado: igual que en la lista */
+.ticket-d.is-used { filter: grayscale(0.25) saturate(0.85); opacity: .85; }

@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar class="pink-toolbar">
+    <ion-title>Cupones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cuponera-bg" fullscreen>
+  <div class="hero">
+    <h2>Cuponera</h2>
+    <p>Recorta, canjea y ahorra ✂️</p>
+  </div>
+
+  <ion-segment [(ngModel)]="filtroCategoria" (ionChange)="segmentChanged()">
+    <ion-segment-button value="Todos">
+      <ion-label>Todos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Comida">
+      <ion-label>Comida</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Snacks">
+      <ion-label>Snacks</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Bebidas">
+      <ion-label>Bebidas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="Makeup">
+      <ion-label>Makeup</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="lista-cupones">
+    <ion-card *ngFor="let c of view"
+              (click)="abrir(c)"
+              [ngClass]="getStripClass(c.categoria)">
+      <ion-card-header>
+        <ion-card-title>{{ c.titulo }}</ion-card-title>
+        <ion-card-subtitle>{{ c.negocio }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ c.descripcion }}</p>
+        <p><strong>Código:</strong> {{ c.codigo }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

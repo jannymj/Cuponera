@@ -1,0 +1,51 @@
+<ion-header translucent>
+  <ion-toolbar class="pink-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cupones"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cuponera-bg">
+  <div class="ticket-d" [class.is-used]="cupon?.usado">
+    <div class="left-strip" [ngClass]="getStripClass(cupon?.categoria)"></div>
+
+    <div class="ribbon-used" *ngIf="cupon?.usado">USADO</div>
+
+    <div class="ticket-body">
+      <div class="top">
+        <h3 class="title">{{ cupon?.titulo }}</h3>
+        <ion-badge *ngIf="cupon?.porcentaje" class="badge-discount">-{{ cupon?.porcentaje }}%</ion-badge>
+      </div>
+
+      <div class="brand">{{ cupon?.negocio }}</div>
+      <div class="desc">{{ cupon?.descripcion }}</div>
+
+      <div class="perforation">
+        <span class="dots"></span>
+        <ion-icon name="cut-outline" class="scissor"></ion-icon>
+      </div>
+
+      <div class="meta">
+        <div class="code" *ngIf="cupon?.codigo">Código: <strong>{{ cupon?.codigo }}</strong></div>
+        <div class="date">
+          <ion-icon name="calendar-clear-outline"></ion-icon>
+          Vence: {{ cupon?.vencimiento | date:'dd MMM y' }}
+        </div>
+        <div class="cat">{{ cupon?.categoria || 'Otros' }}</div>
+      </div>
+
+      <div class="ticket-actions">
+        <ion-button
+          expand="block"
+          class="redeem"
+          (click)="canjear()"
+          [disabled]="cupon?.usado">
+          <ion-icon slot="start" [name]="cupon?.usado ? 'checkmark-circle' : 'gift-outline'"></ion-icon>
+          {{ cupon?.usado ? 'Cupón canjeado' : 'Canjear ahora' }}
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
